@@ -1,0 +1,278 @@
+{
+  "meta": {
+    "title": "Soul Line Online | 世界織魂 Public Demo",
+    "version": "0.1.0",
+    "language": "zh-TW",
+    "notice": "This is an isolated public sample. Weights, rates and progression are DEMO-only and are not production server values."
+  },
+  "maps": [
+    {
+      "map_id": "starter_city",
+      "map_name": "🏰稚匯之城",
+      "aliases": ["稚匯之城", "主城", "city"],
+      "map_type": "main_city",
+      "level_text": "LV1",
+      "description": "靈魂初醒與旅人相遇的起始之城。先整理心與行囊，再決定下一段路。",
+      "actions": ["explore"]
+    },
+    {
+      "map_id": "love_temple_cg",
+      "map_name": "🏛️愛神神殿-宸光分殿",
+      "aliases": ["愛神神殿", "神殿", "temple"],
+      "map_type": "temple",
+      "level_text": "LV1",
+      "description": "紅線垂落、神諭低語，命運與情感在此交纏。",
+      "actions": ["explore", "pray"]
+    },
+    {
+      "map_id": "chenguang_bounty_guild",
+      "map_name": "🏫懸賞公會-宸光分會",
+      "aliases": ["懸賞公會", "公會", "guild"],
+      "map_type": "guild",
+      "level_text": "LV1",
+      "description": "旅人可在此查看、接取並回報宸光大陸的公開委託。",
+      "actions": ["quests", "report"]
+    },
+    {
+      "map_id": "yoyo_grassland",
+      "map_name": "☘️悠悠草原",
+      "aliases": ["悠悠草原", "草原", "grassland"],
+      "map_type": "field",
+      "level_text": "LV1-3",
+      "description": "微風吹過草葉，低風險的相遇、素材與小型生物藏在草坡之間。",
+      "actions": ["explore"]
+    }
+  ],
+  "events": [
+    {
+      "event_id": "evt_starter_main_street_001",
+      "map_id": "starter_city",
+      "event_name": "熟悉街道",
+      "event_type": "story",
+      "weight": 3,
+      "content": "稚匯之城的街道比想像中溫柔，商店、圖書館與神殿的方向慢慢在你腦中清楚起來。",
+      "result_text": "你在城裡走了一圈，記住了主要街道。",
+      "reward_options": []
+    },
+    {
+      "event_id": "evt_starter_plaza_001",
+      "map_id": "starter_city",
+      "event_name": "熱心居民的補給",
+      "event_type": "item",
+      "weight": 2,
+      "content": "「新來的旅人啊？路上小心。」居民笑著把一點補給塞進你手裡。",
+      "result_text": "一名居民遞給你一份簡單補給。",
+      "reward_options": [
+        {"reward_type": "item", "reward_id": "item_ration", "quantity": 1},
+        {"reward_type": "item", "reward_id": "item_small_healing_potion", "quantity": 1},
+        {"reward_type": "item", "reward_id": "item_simple_bandage", "quantity": 1}
+      ]
+    },
+    {
+      "event_id": "evt_starter_stone_alley_002",
+      "map_id": "starter_city",
+      "event_name": "乾淨空瓶",
+      "event_type": "item",
+      "weight": 2,
+      "content": "瓶子被整齊地放在石階旁，裡面沒有灰塵，像是有人刻意留下給旅人使用。",
+      "result_text": "你找到一個乾淨的空瓶。",
+      "reward_options": [{"reward_type": "item", "reward_id": "item_clean_bottle", "quantity": 1}]
+    },
+    {
+      "event_id": "evt_love_candle_corridor_004",
+      "map_id": "love_temple_cg",
+      "event_name": "雙人長椅",
+      "event_type": "story",
+      "weight": 2,
+      "content": "長椅上沒有坐人，卻放著兩片並排的花瓣。有些位置不是空著，而是在等願意一起坐下的人。",
+      "result_text": "你在神殿側廊停留片刻。",
+      "reward_options": []
+    },
+    {
+      "event_id": "evt_love_still_pool_001",
+      "map_id": "love_temple_cg",
+      "event_name": "安靜祈禱",
+      "event_type": "insight",
+      "weight": 1,
+      "content": "你沒有許下很大的願望，只是坐在那裡，聽見自己的心跳慢慢安定。",
+      "result_text": "你在神殿裡安靜坐了一會兒。",
+      "reward_options": [{"reward_type": "insight", "quantity": 5}]
+    },
+    {
+      "event_id": "evt_yoyo_breeze_slope_001",
+      "map_id": "yoyo_grassland",
+      "event_name": "風吹過草坡",
+      "event_type": "insight",
+      "weight": 3,
+      "content": "風吹過草葉，整片草原像在呼吸。你忽然理解了這片地圖為什麼被稱作悠悠草原。",
+      "result_text": "你在草坡上停下腳步。",
+      "reward_options": [{"reward_type": "insight", "quantity": 4}]
+    },
+    {
+      "event_id": "evt_yoyo_breeze_slope_002",
+      "map_id": "yoyo_grassland",
+      "event_name": "史萊姆滑痕",
+      "event_type": "item",
+      "weight": 2,
+      "content": "你沿著滑痕看過去，草葉上沾著一點透明黏液，看起來像剛有史萊姆經過。",
+      "result_text": "草地上留著一條透明滑痕。",
+      "reward_options": [{"reward_type": "item", "reward_id": "item_slime_gel", "quantity": 1}]
+    },
+    {
+      "event_id": "evt_yoyo_breeze_slope_003",
+      "map_id": "yoyo_grassland",
+      "event_name": "風滾草經過",
+      "event_type": "item",
+      "weight": 2,
+      "content": "風滾草被微風吹著一路跑，你伸手攔了一下，它晃了晃，掉下一小段乾燥草莖後又繼續滾遠。",
+      "result_text": "一團風滾草從你腳邊滾過。",
+      "reward_options": [{"reward_type": "item", "reward_id": "item_tumbleweed", "quantity": 1}]
+    },
+    {
+      "event_id": "evt_yoyo_dew_grass_003",
+      "map_id": "yoyo_grassland",
+      "event_name": "露珠草叢",
+      "event_type": "item",
+      "weight": 2,
+      "content": "露珠沿著葉脈滑落，聚成一點清亮水光。這片草原像剛睡醒一樣溫柔。",
+      "result_text": "草叢上的露珠還沒有乾。",
+      "reward_options": [{"reward_type": "item", "reward_id": "item_dew_grass", "quantity": 1}]
+    },
+    {
+      "event_id": "evt_yoyo_grass_path_001",
+      "map_id": "yoyo_grassland",
+      "event_name": "撿到遺失小包",
+      "event_type": "item",
+      "weight": 1,
+      "content": "你在草叢旁找到一個舊布包，裡面還有一點能用的東西。",
+      "result_text": "你撿到一個被遺落的舊布包。",
+      "reward_options": [
+        {"reward_type": "item", "reward_id": "item_old_cloth_bag", "quantity": 1}
+      ]
+    }
+  ],
+  "items": [
+    {"item_id": "item_ration", "item_name": "乾糧", "item_type": "補給品", "rarity": "普通", "description": "方便保存的簡單糧食。"},
+    {"item_id": "item_small_healing_potion", "item_name": "小型回復藥", "item_type": "補給品", "rarity": "普通", "description": "新手常用的小瓶補血藥。"},
+    {"item_id": "item_simple_bandage", "item_name": "簡易繃帶", "item_type": "補給品", "rarity": "普通", "description": "簡單處理擦傷用的繃帶。"},
+    {"item_id": "item_clean_bottle", "item_name": "乾淨空瓶", "item_type": "生活素材", "rarity": "普通", "description": "可以拿來裝水或藥劑的小玻璃瓶。"},
+    {"item_id": "item_slime_gel", "item_name": "史萊姆膠", "item_type": "怪物素材", "rarity": "普通", "description": "帶有黏性的透明製作素材。"},
+    {"item_id": "item_tumbleweed", "item_name": "風滾草", "item_type": "植物素材", "rarity": "普通", "description": "纏在風滾史萊姆身上的乾燥植物素材。"},
+    {"item_id": "item_dew_grass", "item_name": "露珠草", "item_type": "植物素材", "rarity": "普通", "description": "葉面常掛著清亮露珠的柔軟小草。"},
+    {"item_id": "item_old_cloth_bag", "item_name": "舊布包", "item_type": "任務物品", "rarity": "普通", "description": "像是誰不小心落下的布包。"},
+    {"item_id": "item_small_leaf", "item_name": "小葉片", "item_type": "怪物素材", "rarity": "普通", "description": "小葉蟲背上的葉片。"},
+    {"item_id": "item_bug_shell_fragment", "item_name": "蟲殼碎片", "item_type": "怪物素材", "rarity": "普通", "description": "輕薄的蟲殼碎片。"},
+    {"item_id": "item_whole_leaf_wing", "item_name": "完整葉翼", "item_type": "怪物素材", "rarity": "稀有", "description": "保存完整的葉狀薄翼。"},
+    {"item_id": "item_soft_rabbit_fur", "item_name": "軟兔毛", "item_type": "怪物素材", "rarity": "普通", "description": "柔軟的角兔毛。"},
+    {"item_id": "item_grass", "item_name": "青草", "item_type": "植物素材", "rarity": "普通", "description": "草原常見的青草。"},
+    {"item_id": "item_rabbit_horn", "item_name": "角兔小角", "item_type": "怪物素材", "rarity": "稀有", "description": "草原角兔掉落的小角。"},
+    {"item_id": "item_soft_feather", "item_name": "柔軟羽毛", "item_type": "怪物素材", "rarity": "普通", "description": "觸感柔軟的鳥羽。"},
+    {"item_id": "item_grass_seed", "item_name": "草籽", "item_type": "植物素材", "rarity": "普通", "description": "草籽雀喜愛的種籽。"},
+    {"item_id": "item_bright_bird_feather", "item_name": "亮草雀羽", "item_type": "怪物素材", "rarity": "稀有", "description": "會反射微光的草籽雀羽毛。"},
+    {"item_id": "item_clear_gel_core", "item_name": "透明膠核", "item_type": "怪物素材", "rarity": "稀有", "description": "風滾史萊姆體內的透明膠核。"},
+    {"item_id": "eq_training_sword", "item_name": "練習用木劍", "item_type": "裝備", "rarity": "稀有", "description": "DEMO 僅作為可收藏掉落物，不開放裝備。"},
+    {"item_id": "eq_cloth_tunic", "item_name": "布衣", "item_type": "裝備", "rarity": "稀有", "description": "DEMO 僅作為可收藏掉落物，不開放裝備。"},
+    {"item_id": "eq_cloth_wrist_guard", "item_name": "布質護腕", "item_type": "裝備", "rarity": "稀有", "description": "DEMO 僅作為可收藏掉落物，不開放裝備。"},
+    {"item_id": "eq_old_wooden_shield", "item_name": "舊木盾", "item_type": "裝備", "rarity": "稀有", "description": "DEMO 僅作為可收藏掉落物，不開放裝備。"},
+    {"item_id": "eq_small_clover_charm", "item_name": "小幸運草飾品", "item_type": "裝備", "rarity": "稀有", "description": "DEMO 僅作為可收藏掉落物，不開放裝備。"}
+  ],
+  "monsters": [
+    {"monster_id": "mon_small_leaf_bug", "map_id": "yoyo_grassland", "monster_name": "小葉蟲", "level": 1, "rarity": "普通", "behavior_type": "被動", "hp": 15, "attack": 4, "insight_reward": 2, "soul_reward": 1, "description": "背上長著葉片的小蟲，被驚嚇時會用葉片亂拍。"},
+    {"monster_id": "mon_tumbleweed_slime", "map_id": "yoyo_grassland", "monster_name": "風滾史萊姆", "level": 1, "rarity": "普通", "behavior_type": "被動", "hp": 18, "attack": 4, "insight_reward": 2, "soul_reward": 1, "description": "被風吹著在草原滾來滾去的小史萊姆。"},
+    {"monster_id": "mon_grassland_horn_rabbit", "map_id": "yoyo_grassland", "monster_name": "草原角兔", "level": 2, "rarity": "稀有", "behavior_type": "半主動", "hp": 30, "attack": 6, "insight_reward": 3, "soul_reward": 1, "description": "受到驚嚇時會用角頂人的小型生物。"},
+    {"monster_id": "mon_grass_seed_bird", "map_id": "yoyo_grassland", "monster_name": "草籽雀", "level": 3, "rarity": "普通", "behavior_type": "半主動", "hp": 27, "attack": 8, "insight_reward": 4, "soul_reward": 2, "description": "喜歡在草叢裡啄種籽，被驚動時會拍著翅膀亂啄人。"}
+  ],
+  "drops": [
+    {"monster_id": "mon_small_leaf_bug", "item_id": "item_small_leaf", "quantity": 1, "sample_rate": 0.45, "is_rare": false},
+    {"monster_id": "mon_small_leaf_bug", "item_id": "item_bug_shell_fragment", "quantity": 1, "sample_rate": 0.35, "is_rare": false},
+    {"monster_id": "mon_small_leaf_bug", "item_id": "item_whole_leaf_wing", "quantity": 1, "sample_rate": 0.05, "is_rare": true},
+    {"monster_id": "mon_small_leaf_bug", "item_id": "eq_cloth_tunic", "quantity": 1, "sample_rate": 0.03, "is_rare": true},
+    {"monster_id": "mon_small_leaf_bug", "item_id": "eq_cloth_wrist_guard", "quantity": 1, "sample_rate": 0.02, "is_rare": true},
+    {"monster_id": "mon_tumbleweed_slime", "item_id": "item_slime_gel", "quantity": 1, "sample_rate": 0.50, "is_rare": false},
+    {"monster_id": "mon_tumbleweed_slime", "item_id": "item_tumbleweed", "quantity": 1, "sample_rate": 0.35, "is_rare": false},
+    {"monster_id": "mon_tumbleweed_slime", "item_id": "item_clear_gel_core", "quantity": 1, "sample_rate": 0.05, "is_rare": true},
+    {"monster_id": "mon_tumbleweed_slime", "item_id": "eq_training_sword", "quantity": 1, "sample_rate": 0.02, "is_rare": true},
+    {"monster_id": "mon_grassland_horn_rabbit", "item_id": "item_soft_rabbit_fur", "quantity": 1, "sample_rate": 0.45, "is_rare": false},
+    {"monster_id": "mon_grassland_horn_rabbit", "item_id": "item_grass", "quantity": 1, "sample_rate": 0.30, "is_rare": false},
+    {"monster_id": "mon_grassland_horn_rabbit", "item_id": "item_rabbit_horn", "quantity": 1, "sample_rate": 0.05, "is_rare": true},
+    {"monster_id": "mon_grassland_horn_rabbit", "item_id": "eq_old_wooden_shield", "quantity": 1, "sample_rate": 0.02, "is_rare": true},
+    {"monster_id": "mon_grass_seed_bird", "item_id": "item_soft_feather", "quantity": 1, "sample_rate": 0.30, "is_rare": false},
+    {"monster_id": "mon_grass_seed_bird", "item_id": "item_grass_seed", "quantity": 1, "sample_rate": 0.45, "is_rare": false},
+    {"monster_id": "mon_grass_seed_bird", "item_id": "item_bright_bird_feather", "quantity": 1, "sample_rate": 0.05, "is_rare": true},
+    {"monster_id": "mon_grass_seed_bird", "item_id": "eq_small_clover_charm", "quantity": 1, "sample_rate": 0.02, "is_rare": true}
+  ],
+  "quests": [
+    {
+      "quest_id": "demo_clean_bottle",
+      "quest_name": "收集委託：乾淨空瓶回收",
+      "quest_type": "bounty",
+      "required_min_level": 1,
+      "start_text": "製藥師說，乾淨的瓶子永遠不嫌多。",
+      "progress_text": "到稚匯之城找一個乾淨空瓶。",
+      "complete_text": "瓶子被放進藥師的小木箱，清脆一聲，替未來的藥水先留好位置。",
+      "reward_text": "魂晶 20、靈思 3、公會聲望 1",
+      "objectives": [{"objective_type": "collect", "target_id": "item_clean_bottle", "required_count": 1}],
+      "rewards": [
+        {"reward_type": "soul", "quantity": 20},
+        {"reward_type": "insight", "quantity": 3},
+        {"reward_type": "guild_reputation", "quantity": 1}
+      ]
+    },
+    {
+      "quest_id": "demo_lost_bag",
+      "quest_name": "尋物委託：找回舊布包",
+      "quest_type": "bounty",
+      "required_min_level": 1,
+      "start_text": "有人把舊布包遺落在草地邊，裡面也許裝著旅人全部的安全感。",
+      "progress_text": "到悠悠草原找回舊布包。",
+      "complete_text": "接待員把灰拍掉：找回小物件，有時比討伐大怪物更讓人安心。",
+      "reward_text": "魂晶 25、靈思 4、公會聲望 1、乾糧 x1",
+      "objectives": [{"objective_type": "collect", "target_id": "item_old_cloth_bag", "required_count": 1}],
+      "rewards": [
+        {"reward_type": "soul", "quantity": 25},
+        {"reward_type": "insight", "quantity": 4},
+        {"reward_type": "guild_reputation", "quantity": 1},
+        {"reward_type": "item", "reward_id": "item_ration", "quantity": 1}
+      ]
+    },
+    {
+      "quest_id": "demo_slime_patrol",
+      "quest_name": "巡邏懸賞：風滾史萊姆",
+      "quest_type": "bounty",
+      "required_min_level": 1,
+      "start_text": "草坡附近有人看見風滾史萊姆，牠們會撞翻新手的補給袋。",
+      "progress_text": "在悠悠草原清除一隻風滾史萊姆。",
+      "complete_text": "公會在巡邏板上劃掉一個小小的危險記號。",
+      "reward_text": "魂晶 40、靈思 6、公會聲望 1、小型回復藥 x1",
+      "objectives": [{"objective_type": "kill", "target_id": "mon_tumbleweed_slime", "required_count": 1}],
+      "rewards": [
+        {"reward_type": "soul", "quantity": 40},
+        {"reward_type": "insight", "quantity": 6},
+        {"reward_type": "guild_reputation", "quantity": 1},
+        {"reward_type": "item", "reward_id": "item_small_healing_potion", "quantity": 1}
+      ]
+    },
+    {
+      "quest_id": "demo_tumbleweed_sample",
+      "quest_name": "收集委託：風滾草樣本",
+      "quest_type": "bounty",
+      "required_min_level": 1,
+      "start_text": "公會需要一份纏在風滾史萊姆身上的風滾草樣本。",
+      "progress_text": "在悠悠草原帶回一份風滾草。",
+      "complete_text": "接待員把完整樣本收進素材箱。",
+      "reward_text": "魂晶 25、靈思 4、公會聲望 1",
+      "objectives": [{"objective_type": "collect", "target_id": "item_tumbleweed", "required_count": 1}],
+      "rewards": [
+        {"reward_type": "soul", "quantity": 25},
+        {"reward_type": "insight", "quantity": 4},
+        {"reward_type": "guild_reputation", "quantity": 1}
+      ]
+    }
+  ],
+  "prayers": [
+    {"effect_id": "heartflame_blessing", "effect_name": "心火祝福", "target_stat": "attack_percent", "modifier_value": 20, "description": "今日攻擊 +20%。", "message_text": "神殿燭火回應你的心願，胸口升起一股溫熱力量。"},
+    {"effect_id": "lightseeker_eye", "effect_name": "尋光之眼", "target_stat": "exploration_success_rate", "modifier_value": 20, "description": "今日奇遇 +20%（DEMO 顯示用）。", "message_text": "神殿深處亮起一盞燈，替你照見平常容易錯過的路。"},
+    {"effect_id": "pilgrim_kiss", "effect_name": "旅人之吻", "target_stat": "current_energy", "modifier_value": 3, "description": "立即恢復 3 點行動力。", "message_text": "一陣柔風掠過額頭，疲憊像被誰悄悄吻走。"},
+    {"effect_id": "rose_guard", "effect_name": "玫瑰護佑", "target_stat": "defense_percent", "modifier_value": 20, "description": "今日防禦 +20%。", "message_text": "玫瑰花瓣在你身旁旋繞，化成一層柔韌的護幕。"}
+  ]
+}
