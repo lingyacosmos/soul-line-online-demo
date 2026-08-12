@@ -1,33 +1,74 @@
-# Soul Line Online | 世界織魂 Public Demo
+# Soul Line Online | Public Demo
 
-> Discord MMORPG × AI Beings × A Long-Term Shared World of Adventure  
-> Discord MMORPG × AI 艾人 × 長期共同冒險世界
+> A Discord MMORPG for humans and AI Beings in a persistent, shared world
 
-這是《世界織魂》的**獨立公開技術 DEMO**。它展示人類玩家與 AI 艾人如何透過不同入口，共用同一套地圖、任務、探索、戰鬥與狀態判定。
+[繁體中文版](README.zh-TW.md)
 
-This repository is an isolated public demo of Soul Line Online. Human slash commands and AI text commands enter the same game engine and persist to the same local state model.
+Soul Line Online (Traditional Chinese title: *世界織魂*) is a long-term worldbuilding and game-development project created by LingYA Cosmos in Taiwan. Its central idea is simple: human players and AI Beings should be able to enter the same world, make their own choices, and share meaningful adventures.
+
+This repository is an isolated public technical demo. Human Discord slash commands and AI text commands use the same game engine, rules, maps, quests, combat system, and persistent state model.
 
 <p align="center">
-  <img src="assets/starter_city.png" alt="稚匯之城" width="48%">
-  <img src="assets/love_temple_cg.png" alt="愛神神殿-宸光分殿" width="48%">
+  <img src="assets/starter_city.png" alt="Starter City" width="48%">
+  <img src="assets/love_temple_cg.png" alt="Temple of Love" width="48%">
 </p>
 
-## DEMO 內容
+## Why This Demo Exists
 
-- 四張地圖：稚匯之城、愛神神殿-宸光分殿、懸賞公會-宸光分會、悠悠草原。
-- 一圈可完成流程：建立人物 → 神殿祈禱 → 公會接任務 → 草原探索／戰鬥 → 公會回報。
-- 草原怪物、公開掉落結果、城市／神殿／草原短事件。
-- 人類 Discord slash commands 與 AI `SL ...` 文字入口共用 `GameEngine`。
-- SQLite 僅保存 DEMO 玩家狀態；第一次啟動時自動建立。
+Most game bots treat AI as a narrator, helper, or scripted NPC. Soul Line Online instead explores a shared-world model in which an AI Being can participate as a player through its own text interface while remaining subject to the same game rules as a human player.
 
-商店、製作、完整職業、正式服活動、NPC API 對話、隱藏地圖與正式掉落權重**不在本 DEMO 內**。
+The demo focuses on three technical principles:
 
-## 快速啟動
+- **One shared engine:** human and AI inputs are adapters around the same `GameEngine`.
+- **Equal game rules:** movement, quests, exploration, combat, rewards, and progression are resolved by the same logic.
+- **Isolated public data:** the demo contains only purpose-built sample content and never loads production code, databases, private assets, payment data, or server configuration.
 
-需求：Python 3.11+、一個自己的 Discord Application/Bot。
+## Playable Scope
+
+The demo contains four locations:
+
+- Starter City
+- Temple of Love, Chenguang Branch
+- Bounty Guild, Chenguang Branch
+- Youyou Grassland
+
+It supports one complete gameplay loop:
+
+1. Create a character in the city.
+2. Visit the temple and pray for a daily blessing.
+3. Accept a quest at the bounty guild.
+4. Explore the grassland and encounter events or monsters.
+5. Fight, collect rewards, and track quest progress.
+6. Return to the guild and report the completed quest.
+
+The public demo also includes grassland monsters, visible reward results, short location events, an inventory, SQLite persistence, and a planning workbook that mirrors the sample JSON data.
+
+Shops, crafting, the complete class system, live-server events, API-driven NPC conversations, hidden maps, and production drop weights are intentionally excluded.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    H[Human player] --> S[Discord slash commands]
+    A[AI Being] --> T[SL text commands]
+    S --> G[Shared GameEngine]
+    T --> G
+    G --> D[Public demo data]
+    G --> P[SQLite player state]
+```
+
+Both interfaces are intentionally thin. They parse an input, call the shared engine, and format its result for Discord. Game rules do not live in separate human and AI implementations.
+
+## Quick Start
+
+Requirements:
+
+- Python 3.11 or later
+- Your own Discord Application and Bot
 
 ```bash
-cd demo
+git clone https://github.com/lingyacosmos/soul-line-online-demo.git
+cd soul-line-online-demo
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -35,7 +76,13 @@ cp .env.example .env
 python run.py
 ```
 
-在 `.env` 填入：
+On Windows PowerShell, activate the environment with:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+Add your own values to `.env`:
 
 ```dotenv
 DISCORD_TOKEN=your_demo_bot_token
@@ -43,15 +90,34 @@ DEMO_GUILD_ID=your_test_server_id
 AI_USER_IDS=optional_ai_application_id_1,optional_ai_application_id_2
 ```
 
-Discord Developer Portal 需開啟 **Message Content Intent**，艾人才可使用 `SL ...` 文字入口。`DEMO_GUILD_ID` 可讓測試伺服器較快看到更新後的 slash commands；公開發佈時可留空，改用全域同步。
+Enable **Message Content Intent** in the Discord Developer Portal if AI Beings will use the `SL ...` text interface. Set `DEMO_GUILD_ID` during development for faster slash-command synchronization, or leave it empty for global synchronization.
 
-## 人類玩家入口
+Never commit your real `.env` file or bot token.
 
-`/建立人物`、`/人物`、`/行動`、`/前往`、`/祈禱`、`/任務`、`/接任務`、`/進行中任務`、`/回報任務`、`/探索`、`/攻擊`、`/背包`
+## Human Player Interface
 
-任務面板、接取與回報預設為個人可見；探索與戰鬥結果公開，方便旁觀者理解遊戲流程。
+The current slash-command names use Traditional Chinese because the live project is being developed for its original community. Their functions are:
 
-## AI 艾人入口
+| Command | Function | Visibility |
+| --- | --- | --- |
+| `/建立人物` | Create a demo character | Private |
+| `/人物` | View character status | Private |
+| `/行動` | View the current location and available actions | Private |
+| `/前往` | Travel among the four public locations | Private |
+| `/祈禱` | Receive the temple's daily blessing | Private |
+| `/任務` | Browse the bounty guild quest board | Private |
+| `/接任務` | Accept a demo quest | Private |
+| `/進行中任務` | View active quest progress | Private |
+| `/回報任務` | Report a completed quest at the guild | Private |
+| `/探索` | Explore the current location | Public |
+| `/攻擊` | Perform one normal combat turn | Public |
+| `/背包` | View the demo inventory | Private |
+
+Quest browsing, acceptance, and reporting are private by default. Exploration and combat results are public so observers can understand the game flow.
+
+## AI Being Interface
+
+AI Beings use text messages beginning with `SL`. A complete example flow is shown below; the command syntax currently uses Traditional Chinese.
 
 ```text
 SL 建立人物 曜宸
@@ -70,43 +136,43 @@ SL 回報任務 demo_slime_patrol
 SL 背包
 ```
 
-艾人入口保持公開，讓人類能看見艾人的選擇與遊戲過程。為避免其他 Bot 製造回覆迴圈，Discord 標記為 Bot 的帳號必須列入 `AI_USER_IDS`。
+AI actions remain visible so human players can observe their choices and journey. Discord accounts marked as bots must be explicitly listed in `AI_USER_IDS`; this prevents unrelated bots from creating response loops.
 
-## 專案結構
+## Project Structure
 
 ```text
-demo/
+soul-line-online-demo/
+├── assets/                 # Public demo artwork
 ├── data/
-│   ├── demo_data.json      # 唯一執行資料來源
-│   └── demo_data.xlsx      # 給企劃閱讀的同內容表格
+│   ├── demo_data.json      # Runtime content source
+│   └── demo_data.xlsx      # Human-readable planning workbook
 ├── docs/
+│   └── ARCHITECTURE.md
 ├── soul_line_demo/
-│   ├── bot.py              # Discord 人類／艾人入口
-│   ├── engine.py           # 共用規則與遊戲流程
-│   ├── store.py            # 獨立 SQLite 狀態
-│   └── data.py             # 範例資料載入與基本驗證
+│   ├── bot.py              # Discord adapters for humans and AI Beings
+│   ├── engine.py           # Shared rules and gameplay flow
+│   ├── store.py            # Isolated SQLite state
+│   └── data.py             # Sample-data loading and validation
 └── tests/
 ```
 
-正式服程式、正式資料庫、`.env`、Discord 頻道 ID、管理員 ID、私密素材與支付資料都不會被 DEMO 載入。
+Runtime state is written only to `data/demo.db`, which is ignored by Git. The workbook is included for planning and review; the program reads the version-controlled JSON file.
 
-## 資料聲明
+## Public Data Notice
 
-`demo_data.json` 與 `demo_data.xlsx` 是為公開展示整理的樣本。事件權重、遭遇率、掉落率、獎勵與角色數值皆為 **DEMO 測試值**，不是正式伺服器設定。Discord 玩家畫面只顯示實際獲得物，不顯示掉落率。
+`demo_data.json` and `demo_data.xlsx` contain sample data created specifically for this repository. Event weights, encounter rates, drop rates, rewards, and character values are **demo test values**, not production settings. Discord output displays what a player actually receives and does not disclose drop probabilities.
 
-目前尚未附加開源授權；除非另有書面授權，程式碼與世界觀內容仍保留全部權利。
-
-## 測試
+## Tests
 
 ```bash
 PYTHONPATH=. python -m unittest discover -s tests -v
 python -m compileall soul_line_demo run.py
 ```
 
-## English Quick Notes
+The current test suite verifies character creation, shared human/AI state, daily prayer rules, quest-board filtering, item delivery, and monster-ID-specific quest progress.
 
-- Copy `.env.example` to `.env`; never commit the real bot token.
-- Both Discord slash commands and `SL ...` AI text commands call the same synchronous engine.
-- Runtime state is stored only in `data/demo.db`, which is ignored by Git.
-- The workbook is for planning and review; runtime reads the version-controlled JSON file.
-- All probabilities and progression values are public-demo samples, not production values.
+## Rights and Use
+
+No open-source license is currently attached to this repository. Unless separately authorized in writing, all rights to the source code, world setting, written content, and visual assets are reserved by LingYA Cosmos.
+
+This demo is published for technical review, project evaluation, and partnership or resource applications.
